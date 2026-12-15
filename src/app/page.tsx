@@ -153,31 +153,31 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-[2fr_1fr] gap-4">
               <Image
                 src="/images/products/tonalisimo_937756427_122116675377533150_8370681508076461121_n.jpg"
                 alt="Protectores de voltaje TN-2, TA-2 y TE-2 de TONAL"
                 width={400}
-                height={711}
-                className="w-full rounded-2xl border-2 border-cream-200/30 object-cover h-full"
-                sizes="(max-width: 1024px) 50vw, 320px"
+                height={499}
+                className="w-full h-full rounded-2xl border-2 border-cream-200/30 object-cover"
+                sizes="(max-width: 1024px) 100vw, 320px"
               />
               <div className="flex flex-col gap-4">
                 <Image
                   src="/images/products/tonalisimo_916364219_122111956413533150_8269845750055880943_n.jpg"
                   alt="Regulador de voltaje RTL-1000 TONAL"
                   width={400}
-                  height={711}
-                  className="w-full flex-1 rounded-2xl border-2 border-cream-200/30 object-cover"
-                  sizes="(max-width: 1024px) 50vw, 320px"
+                  height={499}
+                  className="w-full flex-1 min-h-0 rounded-2xl border-2 border-cream-200/30 object-cover"
+                  sizes="(max-width: 1024px) 50vw, 160px"
                 />
                 <Image
                   src="/images/products/tonalisimo_936713014_122116675095533150_469592696614559834_n.jpg"
                   alt="UPS interactivo LI-504 CDP"
                   width={400}
-                  height={711}
-                  className="w-full flex-1 rounded-2xl border-2 border-cream-200/30 object-cover"
-                  sizes="(max-width: 1024px) 50vw, 320px"
+                  height={499}
+                  className="w-full flex-1 min-h-0 rounded-2xl border-2 border-cream-200/30 object-cover"
+                  sizes="(max-width: 1024px) 50vw, 160px"
                 />
               </div>
             </div>
