@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { getFeaturedProducts, categories } from '@/lib/products';
+import { getCategoryIcon } from '@/lib/icons';
 import { ProductCard } from '@/components/ProductCard';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -88,10 +89,11 @@ export default function DestacadosPage() {
                   href={`/categoria/${cat.id}/`}
                   className="group flex items-center justify-between gap-3 bg-white border-2 border-dark-900 rounded-xl px-5 py-4 hover:bg-wine-900 hover:text-cream-200 transition-colors"
                 >
-                  <span className="font-bold">
-                    <span aria-hidden className="mr-2">
-                      {cat.icon}
-                    </span>
+                  <span className="font-bold flex items-center gap-2">
+                    {(() => {
+                      const Icon = getCategoryIcon(cat.id);
+                      return <Icon className="w-5 h-5" aria-hidden />;
+                    })()}
                     {cat.name}
                   </span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden />

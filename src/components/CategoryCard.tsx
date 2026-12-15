@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { categories } from '@/lib/products';
+import { getCategoryIcon } from '@/lib/icons';
 
 interface CategoryCardProps {
   category: (typeof categories)[number];
@@ -11,6 +12,7 @@ interface CategoryCardProps {
 }
 
 export function CategoryCard({ category, index = 0 }: CategoryCardProps) {
+  const Icon = getCategoryIcon(category.id);
   return (
     <Link
       href={`/categoria/${category.id}/`}
@@ -30,7 +32,7 @@ export function CategoryCard({ category, index = 0 }: CategoryCardProps) {
 
       <div className="relative z-10 h-full flex flex-col justify-end p-5">
         <span className="inline-flex items-center gap-2 self-start bg-gold-400 text-wine-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wide mb-3">
-          <span aria-hidden>{category.icon}</span>
+          <Icon className="w-4 h-4" aria-hidden />
           {category.tagline}
         </span>
         <h3 className="text-2xl font-black text-white leading-tight">{category.name}</h3>

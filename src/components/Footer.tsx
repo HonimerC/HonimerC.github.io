@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Instagram, MapPin, Clock, CreditCard, ShieldCheck, Zap } from 'lucide-react';
+import { Instagram, MapPin, Clock, CreditCard, ShieldCheck, Zap, Handshake } from 'lucide-react';
 
 const branches = [
   {
@@ -23,11 +23,12 @@ const branches = [
 ];
 
 const quickLinks = [
+  { href: '/', label: 'Inicio' },
   { href: '/categorias/', label: 'Catálogo' },
   { href: '/ofertas/', label: 'Promociones' },
   { href: '/destacados/', label: 'Destacados' },
   { href: '/marcas/', label: 'Marcas' },
-  { href: '/sedes/', label: 'Nuestras sedes' },
+  { href: '/sedes/', label: 'Sedes' },
 ];
 
 const paymentMethods = ['Punto de venta', 'Pago móvil', 'Zelle', 'Divisas'];
@@ -38,10 +39,19 @@ export function Footer() {
       {/* Franja de marca */}
       <div className="bg-primary-500 text-white">
         <div className="container mx-auto px-6 py-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm font-bold uppercase tracking-wide text-center">
-          <span>⚡ Marcas originales</span>
-          <span>🤝 Atención personalizada</span>
-          <span>🛡️ Garantía y respaldo</span>
-          <span>🇻🇪 #BIENHECHOENVENEZUELA</span>
+          <span className="flex items-center gap-2">
+            <Zap className="w-4 h-4" aria-hidden />
+            Marcas originales
+          </span>
+          <span className="flex items-center gap-2">
+            <Handshake className="w-4 h-4" aria-hidden />
+            Atención personalizada
+          </span>
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4" aria-hidden />
+            Garantía y respaldo
+          </span>
+          <span>#BIENHECHOENVENEZUELA</span>
         </div>
       </div>
 
@@ -70,6 +80,14 @@ export function Footer() {
               @tonalisimo
             </a>
             <p className="mt-4 text-xs text-cream-400/70">RIF: J508828500</p>
+            <Image
+              src="/images/tonalito/despedida.jpg"
+              alt="Tonalito, la mascota de Tonalisimo, invita a visitar nuestras sedes"
+              width={160}
+              height={200}
+              className="mt-5 w-24 rounded-lg border-2 border-cream-200/30 shadow-[4px_4px_0_rgba(237,130,30,0.8)] rotate-[-3deg]"
+              loading="lazy"
+            />
           </div>
 
           {/* Sedes */}

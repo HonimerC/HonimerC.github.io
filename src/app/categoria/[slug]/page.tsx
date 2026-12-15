@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { categories, getProductsByCategory } from '@/lib/products';
+import { getCategoryIcon } from '@/lib/icons';
 import { ProductCard } from '@/components/ProductCard';
 import { CategoryCard } from '@/components/CategoryCard';
 import { ArrowRight, MessageCircle } from 'lucide-react';
@@ -39,6 +40,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const categoryProducts = getProductsByCategory(category.id);
   const otherCategories = categories.filter((c) => c.id !== category.id);
+  const Icon = getCategoryIcon(category.id);
 
   return (
     <div className="min-h-screen">
@@ -70,7 +72,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </nav>
 
           <span className="mt-6 inline-flex items-center gap-2 bg-gold-400 text-wine-900 font-black text-xs px-3 py-1.5 rounded-full uppercase tracking-wide">
-            <span aria-hidden>{category.icon}</span>
+            <Icon className="w-4 h-4" aria-hidden />
             {category.tagline}
           </span>
           <h1 className="mt-4 text-4xl md:text-5xl font-black text-white">{category.name}</h1>

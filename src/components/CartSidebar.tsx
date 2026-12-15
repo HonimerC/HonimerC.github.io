@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import {
   X,
   Plus,
@@ -86,8 +87,14 @@ export function CartSidebar() {
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full min-h-[300px] text-center px-6">
-              <div className="w-20 h-20 rounded-2xl bg-cream-100 border-2 border-dark-200 flex items-center justify-center mb-4">
-                <ShoppingBag className="w-9 h-9 text-dark-300" aria-hidden />
+              <div className="rotate-[-2deg] mb-5 w-36 rounded-xl overflow-hidden border-2 border-dark-900 shadow-[5px_5px_0_#241815]">
+                <Image
+                  src="/images/tonalito/carrito.jpg"
+                  alt="Tonalito, la mascota de Tonalisimo"
+                  width={144}
+                  height={180}
+                  className="w-full h-auto"
+                />
               </div>
               <h3 className="text-lg font-bold text-dark-900 mb-2">Tu carrito está vacío</h3>
               <p className="text-dark-500 text-sm mb-6">

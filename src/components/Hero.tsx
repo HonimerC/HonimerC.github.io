@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck, Headphones, BadgeCheck, MapPin, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Headphones, BadgeCheck, MapPin, ArrowRight, Zap } from 'lucide-react';
 
 const heroPoster = '/images/products/tonalisimo_830486653_18099159953267312_5401239063860620009_n.jpg';
 
@@ -27,7 +27,8 @@ export function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div className="animate-slide-up">
             <span className="inline-flex items-center gap-2 bg-gold-400 text-wine-900 font-bold text-xs md:text-sm px-4 py-2 rounded-full uppercase tracking-wide">
-              ⚡ Protección eléctrica + Tecnología
+              <Zap className="w-3.5 h-3.5" aria-hidden />
+              Protección eléctrica + Tecnología
             </span>
 
             <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] text-white">

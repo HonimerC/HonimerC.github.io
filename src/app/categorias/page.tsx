@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import { categories, products, brands } from '@/lib/products';
+import { getCategoryIcon } from '@/lib/icons';
 import { CategoryCard } from '@/components/CategoryCard';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Package, ShoppingCart, Tag, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Categorías | Tonalisimo',
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { label: 'Categorías', value: String(categories.length), icon: '📦' },
-  { label: 'Productos en catálogo', value: String(products.length), icon: '🛒' },
-  { label: 'Marcas que manejamos', value: String(brands.length), icon: '🏷️' },
-  { label: 'Sedes en Venezuela', value: '3', icon: '📍' },
+  { label: 'Categorías', value: String(categories.length), icon: Package },
+  { label: 'Productos en catálogo', value: String(products.length), icon: ShoppingCart },
+  { label: 'Marcas que manejamos', value: String(brands.length), icon: Tag },
+  { label: 'Sedes en Venezuela', value: '3', icon: MapPin },
 ];
 
 export default function CategoriasPage() {
@@ -64,8 +65,8 @@ export default function CategoriasPage() {
                 key={stat.label}
                 className="text-center bg-white border-2 border-dark-900 rounded-2xl p-6 shadow-[4px_4px_0_#241815]"
               >
-                <div className="text-2xl mb-1" aria-hidden>
-                  {stat.icon}
+                <div className="text-primary-500 mb-2 flex justify-center" aria-hidden>
+                  <stat.icon className="w-7 h-7" />
                 </div>
                 <div className="text-3xl font-black text-wine-900">{stat.value}</div>
                 <div className="text-dark-500 text-sm mt-1">{stat.label}</div>
@@ -100,10 +101,11 @@ export default function CategoriasPage() {
                 </div>
                 <div className="p-6 md:pr-8 md:py-8">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h3 className="text-2xl font-black text-dark-900">
-                      <span aria-hidden className="mr-2">
-                        {cat.icon}
-                      </span>
+                    <h3 className="text-2xl font-black text-dark-900 flex items-center gap-2">
+                      {(() => {
+                        const Icon = getCategoryIcon(cat.id);
+                        return <Icon className="w-6 h-6 text-primary-500" aria-hidden />;
+                      })()}
                       {cat.name}
                     </h3>
                     <span className="bg-primary-500 text-white text-sm font-bold px-3 py-1 rounded-full">

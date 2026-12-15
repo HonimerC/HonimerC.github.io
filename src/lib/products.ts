@@ -238,7 +238,6 @@ export const categories = [
   {
     id: 'proteccion',
     name: 'Protección',
-    icon: '⚡',
     image: '/images/categories/proteccion.jpg',
     tagline: 'Protección eléctrica',
     description:
@@ -247,7 +246,6 @@ export const categories = [
   {
     id: 'gaming',
     name: 'Gaming',
-    icon: '🎮',
     image: '/images/categories/gaming.jpg',
     tagline: 'Consolas y videojuegos',
     description:
@@ -256,7 +254,6 @@ export const categories = [
   {
     id: 'audio',
     name: 'Audio',
-    icon: '🔊',
     image: '/images/categories/audio.jpg',
     tagline: 'Cornetas y parlantes',
     description:
@@ -267,12 +264,19 @@ export const categories = [
   count: products.filter((p) => p.category.toLowerCase() === c.id).length,
 }));
 
+// Marcas reales presentes en los posts de Instagram, agrupadas por rubro.
 export const brands = [
-  { name: 'TONAL', description: 'Protectores y reguladores de voltaje' },
-  { name: 'CDP', description: 'Chicago Digital Power: UPS y reguladores' },
-  { name: 'APC', description: 'Soluciones de respaldo de energía' },
-  { name: 'Powertek', description: 'Protección eléctrica' },
-  { name: 'PQ Global', description: 'Protección eléctrica' },
+  // Protección eléctrica
+  { name: 'TONAL', description: 'Protectores y reguladores de voltaje', group: 'proteccion' },
+  { name: 'CDP', description: 'Chicago Digital Power: UPS y reguladores', group: 'proteccion' },
+  { name: 'APC', description: 'Soluciones de respaldo de energía', group: 'proteccion' },
+  { name: 'Powertek', description: 'Protección eléctrica', group: 'proteccion' },
+  { name: 'PQ Global', description: 'Protección eléctrica', group: 'proteccion' },
+  // Gaming / consolas
+  { name: 'Sony', description: 'PlayStation 5 Slim: edición Digital y estándar', group: 'gaming' },
+  { name: 'Nintendo', description: 'Nintendo Switch 2', group: 'gaming' },
+  // Audio
+  { name: 'ARX', description: 'Cornetas Bluetooth con luces LED', group: 'audio' },
 ];
 
 export const getProductsByCategory = (category: string) => {

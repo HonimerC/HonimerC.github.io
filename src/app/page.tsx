@@ -278,32 +278,44 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="py-14 md:py-20 bg-primary-500 text-white" aria-labelledby="cta-heading">
-        <div className="container mx-auto px-6 text-center">
-          <h2 id="cta-heading" className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
-            Arma tu pedido y pídelo por WhatsApp
-          </h2>
-          <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">
-            Agrega los productos que necesitas, elige tu sede y recibe asesoría personalizada del
-            asesor de esa tienda. Sin pagos automáticos: coordinas todo por WhatsApp.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/categorias/"
-              className="inline-flex items-center gap-2 bg-wine-900 hover:bg-wine-800 text-white font-bold px-8 py-4 rounded-xl transition-colors"
-            >
-              Explorar catálogo
-              <ArrowRight className="w-5 h-5" aria-hidden />
-            </Link>
-            <a
-              href="https://www.instagram.com/tonalisimo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border-2 border-white hover:bg-white hover:text-primary-600 font-bold px-8 py-4 rounded-xl transition-colors"
-            >
-              <Phone className="w-5 h-5" aria-hidden />
-              Escríbenos
-            </a>
+      <section className="py-14 md:py-20 bg-primary-500 text-white overflow-hidden" aria-labelledby="cta-heading">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+            <div className="flex-1 text-center lg:text-left">
+              <h2 id="cta-heading" className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
+                Arma tu pedido y pídelo por WhatsApp
+              </h2>
+              <p className="text-lg text-white/90 max-w-2xl mx-auto lg:mx-0 mb-8">
+                Agrega los productos que necesitas, elige tu sede y recibe asesoría personalizada
+                del asesor de esa tienda. Sin pagos automáticos: coordinas todo por WhatsApp.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <Link
+                  href="/categorias/"
+                  className="inline-flex items-center gap-2 bg-wine-900 hover:bg-wine-800 text-white font-bold px-8 py-4 rounded-xl transition-colors"
+                >
+                  Explorar catálogo
+                  <ArrowRight className="w-5 h-5" aria-hidden />
+                </Link>
+                <a
+                  href="https://www.instagram.com/tonalisimo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border-2 border-white hover:bg-white hover:text-primary-600 font-bold px-8 py-4 rounded-xl transition-colors"
+                >
+                  <Phone className="w-5 h-5" aria-hidden />
+                  Escríbenos
+                </a>
+              </div>
+            </div>
+            <Image
+              src="/images/tonalito/saludo.jpg"
+              alt="Tonalito, la mascota de Tonalisimo: ¡un gusto!"
+              width={300}
+              height={374}
+              className="w-52 md:w-64 lg:w-72 shrink-0 rotate-[3deg] rounded-2xl border-4 border-white shadow-[10px_10px_0_rgba(36,24,21,0.9)]"
+              sizes="(max-width: 1024px) 256px, 288px"
+            />
           </div>
         </div>
       </section>

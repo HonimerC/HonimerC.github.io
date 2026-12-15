@@ -7,11 +7,11 @@ import { ShoppingBag, Menu, X, MapPin, Zap } from 'lucide-react';
 import { useCart } from '@/hooks/useCart';
 
 const navLinks = [
+  { href: '/', label: 'Inicio' },
   { href: '/categorias/', label: 'Catálogo' },
-  { href: '/categoria/proteccion/', label: 'Protección' },
-  { href: '/categoria/gaming/', label: 'Gaming' },
-  { href: '/categoria/audio/', label: 'Audio' },
   { href: '/ofertas/', label: 'Promociones' },
+  { href: '/destacados/', label: 'Destacados' },
+  { href: '/marcas/', label: 'Marcas' },
   { href: '/sedes/', label: 'Sedes' },
 ];
 
