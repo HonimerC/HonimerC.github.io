@@ -2,48 +2,46 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { categories } from '@/lib/products';
 
 interface CategoryCardProps {
-  category: typeof categories[0];
+  category: (typeof categories)[number];
   index?: number;
 }
 
 export function CategoryCard({ category, index = 0 }: CategoryCardProps) {
   return (
     <Link
-      href={`/categoria/${category.id}`}
-      className="group relative block aspect-[4/3] rounded-2xl overflow-hidden bg-dark-100 animate-slide-up"
+      href={`/categoria/${category.id}/`}
+      className="group relative block aspect-[4/5] rounded-2xl overflow-hidden bg-wine-900 border-2 border-dark-900 shadow-[6px_6px_0_#241815] hover:shadow-[10px_10px_0_#241815] hover:-translate-y-1 transition-all duration-300 animate-slide-up"
       style={{ animationDelay: `${index * 100}ms` }}
     >
-      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
           src={category.image}
           alt={category.name}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          placeholder="blur"
-          blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-wine-950/95 via-wine-950/35 to-transparent" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-20 absolute inset-0 flex flex-col items-start justify-end p-6">
-        <span className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-3">
-          <span className="text-2xl">{category.icon}</span>
+      <div className="relative z-10 h-full flex flex-col justify-end p-5">
+        <span className="inline-flex items-center gap-2 self-start bg-gold-400 text-wine-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wide mb-3">
+          <span aria-hidden>{category.icon}</span>
+          {category.tagline}
         </span>
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">{category.name}</h3>
-        <p className="text-white/80 text-sm font-medium">{category.count} productos</p>
-      </div>
-
-      {/* Arrow indicator */}
-      <div className="absolute bottom-6 right-6 w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1">
-        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
+        <h3 className="text-2xl font-black text-white leading-tight">{category.name}</h3>
+        <p className="text-cream-300 text-sm mt-1.5 line-clamp-2">{category.description}</p>
+        <span className="mt-4 inline-flex items-center gap-1.5 text-primary-400 font-bold text-sm">
+          {category.count} {category.count === 1 ? 'producto' : 'productos'}
+          <ArrowRight
+            className="w-4 h-4 transition-transform group-hover:translate-x-1"
+            aria-hidden
+          />
+        </span>
       </div>
     </Link>
   );
@@ -51,33 +49,30 @@ export function CategoryCard({ category, index = 0 }: CategoryCardProps) {
 
 export function CategoriesSection() {
   return (
-    <section className="py-16 md:py-24 bg-white" aria-labelledby="categories-heading">
+    <section className="py-14 md:py-20 bg-cream-200" aria-labelledby="categories-heading">
       <div className="container mx-auto px-6">
-        <header className="text-center mb-12">
-          <h2 id="categories-heading" className="text-3xl md:text-4xl font-bold text-dark-900 mb-4">
-            Explora por Categoría
-          </h2>
-          <p className="text-lg text-dark-500 max-w-2xl mx-auto">
-            Encuentra exactamente lo que necesitas en nuestras 8 categorías principales
-          </p>
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-10">
+          <div>
+            <span className="text-primary-600 font-bold text-sm uppercase tracking-widest">
+              Nuestro catálogo
+            </span>
+            <h2 id="categories-heading" className="text-3xl md:text-4xl font-black text-dark-900 mt-1">
+              Compra por categoría
+            </h2>
+          </div>
+          <Link
+            href="/categorias/"
+            className="inline-flex items-center gap-2 font-semibold text-dark-900 hover:text-primary-600 transition-colors"
+          >
+            Ver todas
+            <ArrowRight className="w-4 h-4" aria-hidden />
+          </Link>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((category, index) => (
             <CategoryCard key={category.id} category={category} index={index} />
           ))}
-        </div>
-
-        <div className="text-center mt-10">
-          <Link
-            href="/categorias"
-            className="inline-flex items-center gap-2 btn-outline"
-          >
-            Ver todas las categorías
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
         </div>
       </div>
     </section>

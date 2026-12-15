@@ -1,238 +1,142 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, Truck, Shield, RotateCcw } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { ShieldCheck, Headphones, BadgeCheck, MapPin, ArrowRight } from 'lucide-react';
 
-const slides = [
-  {
-    id: 1,
-    title: 'Nuevos Galaxy S24 Series',
-    subtitle: 'La IA llega a tu bolsillo. Descubre Circle to Search, Live Translate y más.',
-    badge: 'NUEVO',
-    badgeColor: 'bg-primary-500',
-    cta: 'Ver Galaxy S24',
-    href: '/categoria/celulares?brand=samsung',
-    background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
-    accentColor: 'text-primary-400',
-  },
-  {
-    id: 2,
-    title: 'MacBook Pro con M3',
-    subtitle: 'Chips M3, M3 Pro y M3 Max. El mayor salto de rendimiento en la historia de Mac.',
-    badge: 'DESTACADO',
-    badgeColor: 'bg-purple-500',
-    cta: 'Ver MacBook Pro',
-    href: '/categoria/laptops?brand=apple',
-    background: 'linear-gradient(135deg, #1e1e24 0%, #2d1b3d 50%, #1a1a2e 100%)',
-    accentColor: 'text-purple-400',
-  },
-  {
-    id: 3,
-    title: 'Setup Gaming Completo',
-    subtitle: 'RTX 40 Series, monitores 240Hz, periféricos Pro. Arma tu estación definitiva.',
-    badge: 'OFERTA',
-    badgeColor: 'bg-red-500',
-    cta: 'Ver Gaming',
-    href: '/categoria/gaming',
-    background: 'linear-gradient(135deg, #0f0f1a 0%, #1a0a2e 50%, #2d0a1a 100%)',
-    accentColor: 'text-green-400',
-  },
-  {
-    id: 4,
-    title: 'Audio Audiófilo Premium',
-    subtitle: 'Sony WH-1000XM5, AirPods Pro 2, Bose QC Ultra. Sonido sin compromisos.',
-    badge: 'TOP VENTAS',
-    badgeColor: 'bg-blue-500',
-    cta: 'Ver Audio',
-    href: '/categoria/audio',
-    background: 'linear-gradient(135deg, #1a1a2e 0%, #0d1b2a 50%, #1b263b 100%)',
-    accentColor: 'text-blue-400',
-  },
-  {
-    id: 5,
-    title: 'TV OLED y Mini LED 2024',
-    subtitle: 'LG C4, Samsung QN90C, Sony A95L. Cine en casa con 144Hz gaming.',
-    badge: 'NUEVO',
-    badgeColor: 'bg-orange-500',
-    cta: 'Ver TVs',
-    href: '/categoria/tv-video',
-    background: 'linear-gradient(135deg, #16213e 0%, #1a1a2e 50%, #0f3460 100%)',
-    accentColor: 'text-orange-400',
-  },
-];
+const heroPoster = '/images/products/tonalisimo_830486653_18099159953267312_5401239063860620009_n.jpg';
 
 export function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const nextSlide = useCallback(() => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setCurrentSlide(prev => (prev + 1) % slides.length);
-    setTimeout(() => setIsAnimating(false), 500);
-  }, [isAnimating]);
-
-  const prevSlide = useCallback(() => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setCurrentSlide(prev => (prev - 1 + slides.length) % slides.length);
-    setTimeout(() => setIsAnimating(false), 500);
-  }, [isAnimating]);
-
-  // Auto-play
-  useEffect(() => {
-    const interval = setInterval(nextSlide, 6000);
-    return () => clearInterval(interval);
-  }, [nextSlide]);
-
-  const slide = slides[currentSlide];
-
   return (
-    <section className="relative w-full overflow-hidden" aria-label="Banner principal">
-      {/* Background */}
-      <div 
-        className="absolute inset-0 transition-all duration-1000 ease-in-out"
-        style={{ background: slide.background }}
-        role="img"
-        aria-label={slide.title}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-500/10 via-transparent to-transparent" />
-      </div>
+    <section className="relative bg-wine-900 text-cream-200 overflow-hidden pt-24 md:pt-32 pb-14 md:pb-20">
+      {/* Textura de fondo */}
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 20% 30%, #ed821e 0, transparent 45%), radial-gradient(circle at 80% 70%, #f1bc4b 0, transparent 45%)',
+        }}
+        aria-hidden
+      />
+      <div
+        className="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-primary-500/10 blur-3xl"
+        aria-hidden
+      />
 
-      {/* Floating decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[1, 2, 3, 4, 5].map((i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-primary-500/5 blur-3xl animate-float"
-            style={{
-              width: `${60 + i * 40}px`,
-              height: `${60 + i * 40}px`,
-              top: `${10 + i * 15}%`,
-              left: `${5 + i * 18}%`,
-              animationDelay: `${i * 2}s`,
-              animationDuration: `${15 + i * 5}s`,
-            }}
-          />
-        ))}
-      </div>
+      <div className="relative container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div className="animate-slide-up">
+            <span className="inline-flex items-center gap-2 bg-gold-400 text-wine-900 font-bold text-xs md:text-sm px-4 py-2 rounded-full uppercase tracking-wide">
+              ⚡ Protección eléctrica + Tecnología
+            </span>
 
-      {/* Content */}
-      <div className="relative container mx-auto px-6 py-20 md:py-32">
-        <div className="max-w-3xl">
-          {/* Badge */}
-          <span 
-            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold ${slide.badgeColor} text-white mb-6 animate-slide-up`}
-            style={{ animationDelay: '100ms' }}
-          >
-            <Sparkles className="w-4 h-4" />
-            {slide.badge}
-          </span>
+            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] text-white">
+              Todo en{' '}
+              <span className="text-primary-500">un solo lugar</span>
+            </h1>
 
-          {/* Title */}
-          <h1 
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 animate-slide-up"
-            style={{ animationDelay: '200ms' }}
-          >
-            {slide.title}
-          </h1>
+            <p className="mt-5 text-base md:text-lg text-cream-300 max-w-xl leading-relaxed">
+              Red de tiendas venezolana especialista en tecnología y protección eléctrica, nacida
+              del respaldo del grupo <strong className="text-white">TONAL</strong>. Marcas originales,
+              asesoría personalizada y garantía en cada compra.
+            </p>
 
-          {/* Subtitle */}
-          <p 
-            className="text-lg md:text-xl text-white/90 leading-relaxed mb-8 max-w-2xl animate-slide-up"
-            style={{ animationDelay: '300ms' }}
-          >
-            {slide.subtitle}
-          </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/categorias/"
+                className="inline-flex items-center justify-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-bold px-7 py-4 rounded-xl transition-colors"
+              >
+                Explorar catálogo
+                <ArrowRight className="w-5 h-5" aria-hidden />
+              </Link>
+              <Link
+                href="/sedes/"
+                className="inline-flex items-center justify-center gap-2 border-2 border-cream-300/40 hover:border-gold-400 hover:text-gold-400 text-cream-200 font-bold px-7 py-4 rounded-xl transition-colors"
+              >
+                <MapPin className="w-5 h-5" aria-hidden />
+                Ver sedes
+              </Link>
+            </div>
 
-          {/* CTA */}
-          <Link
-            href={slide.href}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-dark-900 font-semibold rounded-lg hover:bg-primary-50 transition-all duration-200 shadow-lg hover:shadow-xl animate-slide-up"
-            style={{ animationDelay: '400ms' }}
-          >
-            {slide.cta}
-            <ChevronRight className="w-5 h-5" />
-          </Link>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream-300">
+              <li className="flex items-center gap-2">
+                <BadgeCheck className="w-4 h-4 text-gold-400" aria-hidden /> Marcas originales
+              </li>
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-gold-400" aria-hidden /> Garantía
+              </li>
+              <li className="flex items-center gap-2">
+                <Headphones className="w-4 h-4 text-gold-400" aria-hidden /> Asesoría personalizada
+              </li>
+            </ul>
+          </div>
+
+          {/* Póster real de la marca */}
+          <div className="relative mx-auto w-full max-w-[340px] lg:max-w-[400px] animate-slide-up" style={{ animationDelay: '150ms' }}>
+            <div className="rotate-[-2deg] rounded-3xl overflow-hidden border-4 border-cream-200 shadow-[14px_14px_0_rgba(237,130,30,0.9)]">
+              <Image
+                src={heroPoster}
+                alt="Tonalisimo: todo en un solo lugar — protección eléctrica, computación y accesorios"
+                width={400}
+                height={711}
+                priority
+                className="w-full h-auto"
+                sizes="(max-width: 1024px) 340px, 400px"
+              />
+            </div>
+            <div className="absolute -bottom-5 -left-4 bg-gold-400 text-wine-900 font-black text-sm px-4 py-2 rounded-lg border-2 border-dark-900 rotate-[-4deg]">
+              ¡Pide tu cotización por WhatsApp!
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Navigation Arrows */}
-      <button
-        onClick={prevSlide}
-        disabled={isAnimating}
-        className="absolute left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all disabled:opacity-50"
-        aria-label="Slide anterior"
-      >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
-
-      <button
-        onClick={nextSlide}
-        disabled={isAnimating}
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all disabled:opacity-50"
-        aria-label="Siguiente slide"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
-      {/* Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => {
-              if (!isAnimating) {
-                setIsAnimating(true);
-                setCurrentSlide(index);
-                setTimeout(() => setIsAnimating(false), 500);
-              }
-            }}
-            className={`w-2.5 h-2.5 rounded-full transition-all ${
-              index === currentSlide
-                ? 'bg-white w-8'
-                : 'bg-white/40 hover:bg-white/60'
-            }`}
-            aria-label={`Ir al slide ${index + 1}`}
-            aria-current={index === currentSlide ? 'true' : 'false'}
-          />
-        ))}
       </div>
     </section>
   );
 }
 
-/* Trust indicators bar */
-export function TrustBar() {
-  const features = [
-    { icon: Truck, title: 'Envío Gratis', desc: 'En compras +$100', color: 'text-primary-500' },
-    { icon: Shield, title: 'Garantía Oficial', desc: 'En todos los productos', color: 'text-green-500' },
-    { icon: RotateCcw, title: 'Devoluciones 30 días', desc: 'Fácil y sin complicaciones', color: 'text-blue-500' },
-    { icon: Truck, title: 'Retiro en Tienda', desc: '6 sedes en Venezuela', color: 'text-purple-500' },
-  ];
+const trustItems = [
+  {
+    icon: BadgeCheck,
+    title: 'Marcas originales',
+    text: 'TONAL, CDP, APC, Powertek y PQ Global',
+  },
+  {
+    icon: Headphones,
+    title: 'Atención personalizada',
+    text: 'Asesoría antes y después de tu compra',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Garantía y respaldo',
+    text: 'Respaldo del grupo TONAL en cada equipo',
+  },
+  {
+    icon: MapPin,
+    title: 'Retiro en tienda',
+    text: 'Maturín, Valencia y Maracay',
+  },
+];
 
+export function TrustBar() {
   return (
-    <div className="bg-white border-y border-dark-100 py-6">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-          {features.map((feature, index) => (
-            <div 
-              key={index} 
-              className="flex items-center gap-4 p-4 rounded-xl hover:bg-primary-50 transition-colors group"
-            >
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${feature.color} bg-opacity-10 group-hover:bg-opacity-20 transition-colors`}>
-                <feature.icon className="w-6 h-6" />
-              </div>
+    <section className="bg-cream-100 border-y-2 border-dark-900" aria-label="Beneficios">
+      <div className="container mx-auto px-6 py-8 md:py-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {trustItems.map((item) => (
+            <div key={item.title} className="flex items-start gap-3">
+              <span className="shrink-0 w-11 h-11 rounded-xl bg-wine-900 text-gold-400 flex items-center justify-center">
+                <item.icon className="w-5 h-5" aria-hidden />
+              </span>
               <div>
-                <h3 className="font-semibold text-dark-900">{feature.title}</h3>
-                <p className="text-sm text-dark-500">{feature.desc}</p>
+                <h3 className="font-bold text-dark-900 text-sm md:text-base leading-tight">
+                  {item.title}
+                </h3>
+                <p className="text-dark-500 text-xs md:text-sm mt-1">{item.text}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -50,60 +50,48 @@ export interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+// ---------------------------------------------------------------------------
+// SEDES REALES TONALISIMO (según los posts oficiales de Instagram)
+//
+// ⚠️ IMPORTANTE: en los posts no aparecen números de teléfono ni de WhatsApp.
+//    Los valores de `phone` y `whatsapp` son PLACEHOLDERS — reemplázalos por
+//    los números reales de cada asesor antes de publicar.
+// ---------------------------------------------------------------------------
+
+const SCHEDULE = 'Lun a Sáb: 8:30 AM - 12:00 PM | 1:00 PM - 5:30 PM';
+
 const BRANCHES: Branch[] = [
   {
     id: 'maturin',
-    name: 'Maturín - Centro Comercial',
-    address: 'CC. Centro Mayor, Local 15, Av. Bolívar, Maturín',
-    phone: '+58 414-1234567',
-    whatsapp: '584141234567',
-    hours: 'Lun - Sáb: 9:00 AM - 7:00 PM | Dom: 10:00 AM - 5:00 PM',
-    mapUrl: 'https://maps.app.goo.gl/maturin-tonalisimo',
-  },
-  {
-    id: 'caracas-sambil',
-    name: 'Caracas - Sambil',
-    address: 'CC. Sambil, Nivel Autopista, Local A-45, Caracas',
-    phone: '+58 414-2345678',
-    whatsapp: '584142345678',
-    hours: 'Lun - Dom: 10:00 AM - 8:00 PM',
-    mapUrl: 'https://maps.app.goo.gl/caracas-sambil-tonalisimo',
-  },
-  {
-    id: 'caracas-ccct',
-    name: 'Caracas - CCCT',
-    address: 'CC. CT, Nivel Terraza, Local T-12, Caracas',
-    phone: '+58 414-3456789',
-    whatsapp: '584143456789',
-    hours: 'Lun - Sáb: 10:00 AM - 7:00 PM | Dom: Cerrado',
-    mapUrl: 'https://maps.app.goo.gl/caracas-ccct-tonalisimo',
-  },
-  {
-    id: 'lecheria',
-    name: 'Lechería - CC. Plaza Mayor',
-    address: 'CC. Plaza Mayor, Local 23, Av. Principal, Lechería',
-    phone: '+58 414-4567890',
-    whatsapp: '584144567890',
-    hours: 'Lun - Dom: 10:00 AM - 8:00 PM',
-    mapUrl: 'https://maps.app.goo.gl/lecheria-tonalisimo',
+    name: 'Maturín',
+    address: 'Edif. Centro Empresarial Karelvi’s, PB, Local Nro. 2, Maturín, Estado Monagas',
+    phone: '+58 414-0000000',
+    whatsapp: '584140000000',
+    hours: SCHEDULE,
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Centro%20Empresarial%20Karelvis%20Maturin',
   },
   {
     id: 'valencia',
-    name: 'Valencia - CC. Metrópolis',
-    address: 'CC. Metrópolis, Nivel 1, Local 108, Valencia',
-    phone: '+58 414-5678901',
-    whatsapp: '584145678901',
-    hours: 'Lun - Sáb: 10:00 AM - 7:00 PM | Dom: 11:00 AM - 5:00 PM',
-    mapUrl: 'https://maps.app.goo.gl/valencia-tonalisimo',
+    name: 'Valencia',
+    address:
+      'C.C. Patio Trigal, entre calles Apolo y Neptuno y avenidas Pacífico y Mañongo, Nro. 91, No. Cívico 157-70, Parroquia San José, Municipio Valencia, Estado Carabobo',
+    phone: '+58 414-0000001',
+    whatsapp: '58414000001',
+    hours: SCHEDULE,
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=C.C.%20Patio%20Trigal%20Valencia',
   },
   {
     id: 'maracay',
-    name: 'Maracay - CC. Hyperjumbo',
-    address: 'CC. Hyperjumbo, Local 56, Av. Las Delicias, Maracay',
-    phone: '+58 414-6789012',
-    whatsapp: '584146789012',
-    hours: 'Lun - Dom: 9:00 AM - 7:00 PM',
-    mapUrl: 'https://maps.app.goo.gl/maracay-tonalisimo',
+    name: 'Maracay',
+    address:
+      'C.C. Galería Plaza, Local N1-7, Av. Bolívar entre calles Sánchez Carrero y Libertad, Maracay, Estado Aragua',
+    phone: '+58 414-0000002',
+    whatsapp: '58414000002',
+    hours: SCHEDULE,
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=C.C.%20Galeria%20Plaza%20Maracay',
   },
 ];
 

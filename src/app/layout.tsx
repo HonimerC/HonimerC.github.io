@@ -22,12 +22,26 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://honimerc.github.io'),
   title: {
-    default: 'Tonalisimo - Tu Tienda de Tecnología en Venezuela',
+    default: 'Tonalisimo - Tecnología y protección eléctrica en Venezuela',
     template: '%s | Tonalisimo',
   },
-  description: 'Descubre los mejores productos tecnológicos en Tonalisimo: smartphones, laptops, gaming, accesorios y más. Compra online y retira en nuestras sedes en Maturín, Caracas, Lechería y más.',
-  keywords: ['tecnología', 'smartphones', 'laptops', 'gaming', 'accesorios', 'Venezuela', 'Maturín', 'Caracas', 'compras online'],
+  description:
+    'Red de tiendas venezolana especialista en tecnología y protección eléctrica: protectores de voltaje, reguladores y UPS de TONAL y CDP, gaming y cornetas. Sedes en Maturín, Valencia y Maracay.',
+  keywords: [
+    'protección eléctrica',
+    'regulador de voltaje',
+    'protector de voltaje',
+    'UPS',
+    'Tonalisimo',
+    'Venezuela',
+    'Maturín',
+    'Valencia',
+    'Maracay',
+    'gaming',
+    'cornetas',
+  ],
   authors: [{ name: 'Tonalisimo' }],
   creator: 'Tonalisimo',
   publisher: 'Tonalisimo',
@@ -35,27 +49,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_VE',
-    url: 'https://tonalisimo.com',
+    url: 'https://honimerc.github.io/',
     siteName: 'Tonalisimo',
-    title: 'Tonalisimo - Tu Tienda de Tecnología en Venezuela',
-    description: 'Descubre los mejores productos tecnológicos. Compra online y retira en nuestras sedes.',
+    title: 'Tonalisimo - Tecnología y protección eléctrica en Venezuela',
+    description:
+      'Protectores de voltaje, reguladores y UPS, gaming y audio. Sedes en Maturín, Valencia y Maracay.',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Tonalisimo - Tecnología',
+        alt: 'Tonalisimo - Tecnología y protección eléctrica',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tonalisimo - Tu Tienda de Tecnología',
-    description: 'Descubre los mejores productos tecnológicos en Venezuela.',
+    title: 'Tonalisimo - Tecnología y protección eléctrica',
+    description: 'Protectores de voltaje, reguladores y UPS, gaming y audio en Venezuela.',
     images: ['/images/og-image.jpg'],
-  },
-  verification: {
-    google: 'google-site-verification-code',
   },
 };
 
@@ -76,8 +88,8 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="icon" href="/images/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/images/logo.jpg" type="image/jpeg" />
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-screen flex flex-col antialiased">

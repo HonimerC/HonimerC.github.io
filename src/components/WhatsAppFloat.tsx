@@ -4,8 +4,11 @@ import { useState, useEffect } from 'react';
 import { MessageCircle, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { useCart } from '@/hooks/useCart';
 
-const WHATSAPP_NUMBER = '584141234567';
-const DEFAULT_MESSAGE = '¡Hola! Vengo desde la web de Tonalisimo y quiero más información sobre sus productos.';
+// ⚠️ PLACEHOLDER: en los posts de Tonalisimo no aparece un número de WhatsApp.
+//    Reemplázalo por el número real del asesor antes de publicar.
+const WHATSAPP_NUMBER = '584140000000';
+const DEFAULT_MESSAGE =
+  '¡Hola! Vengo desde la web de Tonalisimo y quiero más información sobre sus productos.';
 
 export function WhatsAppFloat() {
   const { items, getSubtotal } = useCart();
@@ -81,13 +84,17 @@ export function WhatsAppFloat() {
             </button>
 
             <button
-              onClick={() => openWhatsApp('¡Hola! Quiero información sobre envíos y entregas a mi ciudad.')}
+              onClick={() =>
+                openWhatsApp(
+                  '¡Hola! Quiero información sobre sus sedes, horarios y formas de pago.'
+                )
+              }
               className="w-full flex items-center gap-3 p-3 rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 2 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 12a7.975 7.975 0 01-2.343 6.657z" />
               </svg>
-              <span className="font-medium">Envíos y Entregas</span>
+              <span className="font-medium">Sedes y formas de pago</span>
             </button>
           </div>
         </div>

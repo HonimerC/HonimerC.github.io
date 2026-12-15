@@ -1,55 +1,73 @@
 import { Metadata } from 'next';
-import { categories } from '@/lib/products';
+import { categories, products, brands } from '@/lib/products';
 import { CategoryCard } from '@/components/CategoryCard';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Todas las Categorías | Tonalisimo',
-  description: 'Explora nuestras 8 categorías principales: Celulares, Laptops, Gaming, Audio, TV y Video, Accesorios, Computación y Protección.',
+  title: 'Categorías | Tonalisimo',
+  description:
+    'Explora nuestras categorías: Protección eléctrica, Gaming y Audio. Protección eléctrica TONAL y CDP, PlayStation 5, Nintendo Switch 2 y cornetas.',
 };
+
+const stats = [
+  { label: 'Categorías', value: String(categories.length), icon: '📦' },
+  { label: 'Productos en catálogo', value: String(products.length), icon: '🛒' },
+  { label: 'Marcas que manejamos', value: String(brands.length), icon: '🏷️' },
+  { label: 'Sedes en Venezuela', value: '3', icon: '📍' },
+];
 
 export default function CategoriasPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       {/* Hero */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-dark-50 to-white" aria-labelledby="categorias-title">
-        <div className="container mx-auto px-6 text-center">
-          <h1 id="categorias-title" className="text-4xl md:text-5xl font-bold text-dark-900 mb-6">
-            Todas las <span className="text-primary-500">Categorías</span>
+      <section className="bg-wine-900 text-cream-200 pt-28 md:pt-36 pb-14 md:pb-20 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 35%, #ed821e 0, transparent 45%), radial-gradient(circle at 80% 65%, #f1bc4b 0, transparent 40%)',
+          }}
+          aria-hidden
+        />
+        <div className="relative container mx-auto px-6 text-center">
+          <span className="inline-flex items-center gap-2 bg-gold-400 text-wine-900 font-bold text-xs px-4 py-2 rounded-full uppercase tracking-wide">
+            Catálogo
+          </span>
+          <h1 className="mt-5 text-4xl md:text-5xl font-black text-white">
+            Compra por <span className="text-primary-500">categoría</span>
           </h1>
-          <p className="text-lg md:text-xl text-dark-500 max-w-3xl mx-auto">
-            Encuentra exactamente lo que necesitas en nuestro catálogo completo de productos tecnológicos
+          <p className="mt-4 text-lg text-cream-300 max-w-2xl mx-auto">
+            Protección eléctrica, gaming y audio. Todo lo que encuentras aquí lo publicamos en
+            nuestras redes.
           </p>
         </div>
       </section>
 
-      {/* Categories Grid */}
-      <section className="py-16 md:py-24 bg-white" aria-labelledby="categories-grid-heading">
+      {/* Grid */}
+      <section className="py-14 md:py-20 bg-cream-200" aria-labelledby="categories-grid-heading">
         <div className="container mx-auto px-6">
-          <header className="text-center mb-12">
-            <h2 id="categories-grid-heading" className="text-3xl font-bold text-dark-900 mb-4">
-              Explora por Departamento
-            </h2>
-            <p className="text-dark-500">Cada categoría cuenta con productos seleccionados y garantía oficial</p>
-          </header>
+          <h2 id="categories-grid-heading" className="sr-only">
+            Todas las categorías
+          </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8 gap-4 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((category, index) => (
               <CategoryCard key={category.id} category={category} index={index} />
             ))}
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {[
-              { label: 'Categorías', value: '8', icon: '📦' },
-              { label: 'Productos Totales', value: '64+', icon: '📱' },
-              { label: 'Marcas Oficiales', value: '16+', icon: '🏷️' },
-              { label: 'Sedes en Venezuela', value: '6', icon: '📍' },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center p-6 bg-dark-50 rounded-2xl">
-                <div className="text-3xl mb-2">{stat.icon}</div>
-                <div className="text-4xl font-bold text-primary-600">{stat.value}</div>
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="text-center bg-white border-2 border-dark-900 rounded-2xl p-6 shadow-[4px_4px_0_#241815]"
+              >
+                <div className="text-2xl mb-1" aria-hidden>
+                  {stat.icon}
+                </div>
+                <div className="text-3xl font-black text-wine-900">{stat.value}</div>
                 <div className="text-dark-500 text-sm mt-1">{stat.label}</div>
               </div>
             ))}
@@ -57,81 +75,53 @@ export default function CategoriasPage() {
         </div>
       </section>
 
-      {/* Category Details */}
-      <section className="py-16 bg-dark-50" aria-labelledby="details-heading">
+      {/* Detalle por categoría */}
+      <section className="py-14 md:py-20 bg-white border-t-2 border-dark-900" aria-labelledby="details-heading">
         <div className="container mx-auto px-6">
-          <header className="text-center mb-12">
-            <h2 id="details-heading" className="text-3xl font-bold text-dark-900 mb-4">
-              Qué Encontrarás en Cada Categoría
-            </h2>
-          </header>
+          <h2 id="details-heading" className="text-3xl md:text-4xl font-black text-dark-900 mb-8">
+            Qué encontrarás en cada categoría
+          </h2>
 
-          <div className="space-y-12">
+          <div className="space-y-8">
             {categories.map((cat, index) => (
-              <article 
-                key={cat.id} 
-                className="grid md:grid-cols-3 gap-8 items-start animate-slide-up"
-                style={{ animationDelay: `${index * 150}ms` }}
+              <article
+                key={cat.id}
+                className="grid md:grid-cols-[280px_1fr] gap-6 items-start bg-cream-100 border-2 border-dark-900 rounded-2xl overflow-hidden shadow-[6px_6px_0_#241815] animate-slide-up"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="md:col-span-1">
-                  <div className="aspect-square rounded-2xl overflow-hidden bg-dark-100">
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-500/10 to-primary-600/10">
-                      <span className="text-6xl">{cat.icon}</span>
-                    </div>
-                  </div>
+                <div className="relative aspect-[4/5] md:aspect-auto md:h-full min-h-[220px] bg-cream-200">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
                 </div>
-                <div className="md:col-span-2">
-                  <div className="flex items-center gap-3 mb-4">
-                    <h3 className="text-2xl font-bold text-dark-900">{cat.name}</h3>
-                    <span className="px-3 py-1 bg-primary-500 text-white text-sm font-medium rounded-full">{cat.count} productos</span>
-                  </div>
-                  <p className="text-dark-500 mb-6 max-w-2xl">
-                    Descubre nuestra selección de {cat.name.toLowerCase()} con las mejores marcas, 
-                    precios competitivos y garantía oficial en cada producto.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {['Samsung', 'Apple', 'Xiaomi', 'Sony', 'LG', 'ASUS', 'MSI', 'Logitech'].slice(0, 5).map((brand) => (
-                      <span key={brand} className="px-3 py-1 bg-white border border-dark-200 rounded-full text-sm text-dark-600 hover:border-primary-500 hover:text-primary-600 transition-colors">
-                        {brand}
+                <div className="p-6 md:pr-8 md:py-8">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <h3 className="text-2xl font-black text-dark-900">
+                      <span aria-hidden className="mr-2">
+                        {cat.icon}
                       </span>
-                    ))}
+                      {cat.name}
+                    </h3>
+                    <span className="bg-primary-500 text-white text-sm font-bold px-3 py-1 rounded-full">
+                      {cat.count} {cat.count === 1 ? 'producto' : 'productos'}
+                    </span>
                   </div>
+                  <p className="mt-3 text-dark-600 leading-relaxed max-w-2xl">{cat.description}</p>
                   <Link
-                    href={`/categoria/${cat.id}`}
-                    className="inline-flex items-center gap-2 btn-primary"
+                    href={`/categoria/${cat.id}/`}
+                    className="mt-5 inline-flex items-center gap-2 btn-primary"
                   >
                     Ver {cat.name}
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                    <ArrowRight className="w-4 h-4" aria-hidden />
                   </Link>
                 </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 bg-primary-500 relative overflow-hidden">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            ¿No Encuentras lo que Buscas?
-          </h2>
-          <p className="text-primary-100 mb-8 max-w-xl mx-auto">
-            Tenemos más productos en tienda. Contáctanos por WhatsApp y un asesor te ayudará
-          </p>
-          <a 
-            href="https://wa.me/584141234567"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-primary-600 hover:bg-primary-50 px-8 py-4 rounded-lg font-semibold text-lg transition-colors"
-          >
-            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M17 6c0-2.76-2.24-5-5-5s-5 2.24-5 5c0 1.66.67 3.2 1.77 4.32L2 22l5.67-1.51c1.47.63 3.1.76 4.33.23C10.67 21.32 12 19.79 12 17c0-2.76 2.24-5 5-5zm-1.75 2.11c-.69.53-1.17 1.36-1.29 2.27-.14 1.06.34 2.08 1.04 2.86.4.47.96.79 1.59.85.41.04.78-.12 1.09-.41.24-.23.53-.51.85-.85.84-.76 1.38-1.78 1.19-2.86-.12-.66-.59-1.14-1.24-1.42-.65-.28-1.37-.21-1.92.11z"/>
-            </svg>
-            Consultar por WhatsApp
-          </a>
         </div>
       </section>
     </div>

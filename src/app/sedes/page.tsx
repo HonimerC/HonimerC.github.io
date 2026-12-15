@@ -1,285 +1,144 @@
 import { Metadata } from 'next';
-import { MapPin, Phone, Clock, Navigation, MessageCircle, CheckCircle, Truck, Shield } from 'lucide-react';
+import { MapPin, Clock, CreditCard, Instagram, ArrowRight, Navigation } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Nuestras Sedes | Tonalisimo',
-  description: 'Visita nuestras 6 sedes en Venezuela: Maturín, Caracas (Sambil y CCCT), Lechería, Valencia y Maracay. Retiro gratis y asesoría personalizada.',
+  description:
+    'Visita nuestras sedes en Maturín, Valencia y Maracay. Asesoría personalizada, retiro en tienda y formas de pago: punto de venta, pago móvil, Zelle y divisas.',
 };
 
 const branches = [
   {
     id: 'maturin',
-    name: 'Maturín - Centro Mayor',
-    slug: 'maturin-centro-mayor',
-    address: 'CC. Centro Mayor, Local 15, Av. Bolívar',
-    city: 'Maturín',
-    state: 'Monagas',
-    phone: '+58 414-1234567',
-    whatsapp: '584141234567',
-    hours: {
-      weekdays: 'Lun - Sáb: 9:00 AM - 7:00 PM',
-      sunday: 'Domingo: 10:00 AM - 5:00 PM',
-    },
-    services: ['Retiro en tienda', 'Asesoría personalizada', 'Configuración de dispositivos', 'Garantía y soporte', 'Pago en efectivo/transferencia'],
-    specialties: ['Celulares', 'Laptops', 'Accesorios', 'Audio'],
-    image: '/images/branches/maturin.jpg',
-    mapUrl: 'https://maps.app.goo.gl/maturin-tonalisimo',
-    coordinates: { lat: 9.7489, lng: -63.1872 },
-  },
-  {
-    id: 'caracas-sambil',
-    name: 'Caracas - Sambil',
-    slug: 'caracas-sambil',
-    address: 'CC. Sambil, Nivel Autopista, Local A-45',
-    city: 'Caracas',
-    state: 'Distrito Capital',
-    phone: '+58 414-2345678',
-    whatsapp: '584142345678',
-    hours: {
-      weekdays: 'Lun - Dom: 10:00 AM - 8:00 PM',
-      sunday: '',
-    },
-    services: ['Retiro en tienda', 'Asesoría personalizada', 'Configuración de dispositivos', 'Garantía y soporte', 'Pago en efectivo/transferencia', 'Demo gaming'],
-    specialties: ['Gaming', 'Laptops', 'Componentes', 'Monitores', 'Periféricos'],
-    image: '/images/branches/caracas-sambil.jpg',
-    mapUrl: 'https://maps.app.goo.gl/caracas-sambil-tonalisimo',
-    coordinates: { lat: 10.4806, lng: -66.8708 },
-  },
-  {
-    id: 'caracas-ccct',
-    name: 'Caracas - CCCT',
-    slug: 'caracas-ccct',
-    address: 'CC. CT, Nivel Terraza, Local T-12',
-    city: 'Caracas',
-    state: 'Distrito Capital',
-    phone: '+58 414-3456789',
-    whatsapp: '584143456789',
-    hours: {
-      weekdays: 'Lun - Sáb: 10:00 AM - 7:00 PM',
-      sunday: 'Domingo: Cerrado',
-    },
-    services: ['Retiro en tienda', 'Asesoría personalizada', 'Configuración de dispositivos', 'Garantía y soporte', 'Pago en efectivo/transferencia'],
-    specialties: ['Celulares', 'Audio', 'TV', 'Accesorios', 'Protección'],
-    image: '/images/branches/caracas-ccct.jpg',
-    mapUrl: 'https://maps.app.goo.gl/caracas-ccct-tonalisimo',
-    coordinates: { lat: 10.4961, lng: -66.8522 },
-  },
-  {
-    id: 'lecheria',
-    name: 'Lechería - Plaza Mayor',
-    slug: 'lecheria-plaza-mayor',
-    address: 'CC. Plaza Mayor, Local 23, Av. Principal',
-    city: 'Lechería',
-    state: 'Anzoátegui',
-    phone: '+58 414-4567890',
-    whatsapp: '584144567890',
-    hours: {
-      weekdays: 'Lun - Dom: 10:00 AM - 8:00 PM',
-      sunday: '',
-    },
-    services: ['Retiro en tienda', 'Asesoría personalizada', 'Configuración de dispositivos', 'Garantía y soporte', 'Pago en efectivo/transferencia'],
-    specialties: ['Celulares', 'Laptops', 'TV', 'Audio', 'Accesorios'],
-    image: '/images/branches/lecheria.jpg',
-    mapUrl: 'https://maps.app.goo.gl/lecheria-tonalisimo',
-    coordinates: { lat: 10.1897, lng: -64.6878 },
+    name: 'Maturín',
+    state: 'Estado Monagas',
+    address: 'Edif. Centro Empresarial Karelvi’s, PB, Local Nro. 2, Maturín',
+    highlight: 'Nuestra sede en Monagas',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Centro%20Empresarial%20Karelvis%20Maturin',
+    featured: true,
   },
   {
     id: 'valencia',
-    name: 'Valencia - Metrópolis',
-    slug: 'valencia-metropolis',
-    address: 'CC. Metrópolis, Nivel 1, Local 108',
-    city: 'Valencia',
-    state: 'Carabobo',
-    phone: '+58 414-5678901',
-    whatsapp: '584145678901',
-    hours: {
-      weekdays: 'Lun - Sáb: 10:00 AM - 7:00 PM',
-      sunday: 'Domingo: 11:00 AM - 5:00 PM',
-    },
-    services: ['Retiro en tienda', 'Asesoría personalizada', 'Configuración de dispositivos', 'Garantía y soporte', 'Pago en efectivo/transferencia'],
-    specialties: ['Celulares', 'Laptops', 'Gaming', 'Componentes', 'Accesorios'],
-    image: '/images/branches/valencia.jpg',
-    mapUrl: 'https://maps.app.goo.gl/valencia-tonalisimo',
-    coordinates: { lat: 10.1898, lng: -68.0021 },
+    name: 'Valencia',
+    state: 'Estado Carabobo',
+    address:
+      'C.C. Patio Trigal, entre calles Apolo y Neptuno y avenidas Pacífico y Mañongo, Nro. 91, No. Cívico 157-70, Parroquia San José, Municipio Valencia',
+    highlight: 'Sede en el C.C. Patio Trigal',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=C.C.%20Patio%20Trigal%20Valencia',
+    featured: false,
   },
   {
     id: 'maracay',
-    name: 'Maracay - Hyperjumbo',
-    slug: 'maracay-hyperjumbo',
-    address: 'CC. Hyperjumbo, Local 56, Av. Las Delicias',
-    city: 'Maracay',
-    state: 'Aragua',
-    phone: '+58 414-6789012',
-    whatsapp: '584146789012',
-    hours: {
-      weekdays: 'Lun - Dom: 9:00 AM - 7:00 PM',
-      sunday: '',
-    },
-    services: ['Retiro en tienda', 'Asesoría personalizada', 'Configuración de dispositivos', 'Garantía y soporte', 'Pago en efectivo/transferencia'],
-    specialties: ['Celulares', 'Laptops', 'Audio', 'TV', 'Protección', 'Accesorios'],
-    image: '/images/branches/maracay.jpg',
-    mapUrl: 'https://maps.app.goo.gl/maracay-tonalisimo',
-    coordinates: { lat: 10.2469, lng: -67.5958 },
+    name: 'Maracay',
+    state: 'Estado Aragua',
+    address:
+      'C.C. Galería Plaza, Local N1-7, Av. Bolívar entre calles Sánchez Carrero y Libertad, Maracay',
+    highlight: 'Sede en el C.C. Galería Plaza',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=C.C.%20Galeria%20Plaza%20Maracay',
+    featured: false,
   },
 ];
 
+const services = [
+  'Retiro en tienda',
+  'Asesoría personalizada',
+  'Garantía y soporte',
+  'Pago en efectivo / transferencia',
+];
+
+const payments = ['Punto de venta', 'Pago móvil', 'Zelle', 'Divisas'];
+
 export default function SedesPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       {/* Hero */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-dark-50 to-white" aria-labelledby="sedes-title">
-        <div className="container mx-auto px-6 text-center">
-          <h1 id="sedes-title" className="text-4xl md:text-5xl font-bold text-dark-900 mb-6">
-            Nuestras <span className="text-primary-500">Sedes</span> en Venezuela
+      <section className="bg-wine-900 text-cream-200 pt-28 md:pt-36 pb-14 md:pb-20 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 15% 30%, #ed821e 0, transparent 45%), radial-gradient(circle at 85% 70%, #f1bc4b 0, transparent 40%)',
+          }}
+          aria-hidden
+        />
+        <div className="relative container mx-auto px-6 text-center">
+          <span className="inline-flex items-center gap-2 bg-gold-400 text-wine-900 font-bold text-xs px-4 py-2 rounded-full uppercase tracking-wide">
+            <MapPin className="w-4 h-4" aria-hidden />
+            Visítanos
+          </span>
+          <h1 className="mt-5 text-4xl md:text-5xl font-black text-white">
+            Nuestras <span className="text-primary-500">sedes</span>
           </h1>
-          <p className="text-lg md:text-xl text-dark-500 max-w-3xl mx-auto mb-10">
-            6 ubicaciones estratégicas para servirte mejor. Retiro gratis, asesoría personalizada 
-            y atención especializada en cada tienda.
+          <p className="mt-4 text-lg text-cream-300 max-w-2xl mx-auto">
+            Te esperamos en Maturín, Valencia y Maracay con asesoría personalizada y retiro en
+            tienda.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-dark-600">
-            <span className="flex items-center gap-2"><Truck className="w-4 h-4" /> Retiro Gratis</span>
-            <span className="flex items-center gap-2"><Shield className="w-4 h-4" /> Garantía Oficial</span>
-            <span className="flex items-center gap-2"><MessageCircle className="w-4 h-4" /> WhatsApp Directo</span>
-            <span className="flex items-center gap-2"><Navigation className="w-4 h-4" /> Fácil Llegada</span>
-          </div>
         </div>
       </section>
 
-      {/* Branches Grid */}
-      <section className="py-16 md:py-24 bg-white" aria-labelledby="branches-heading">
+      {/* Sedes */}
+      <section className="py-14 md:py-20 bg-cream-200" aria-labelledby="branches-heading">
         <div className="container mx-auto px-6">
-          <header className="text-center mb-12">
-            <h2 id="branches-heading" className="text-3xl font-bold text-dark-900 mb-4">
-              Encuentra tu Tienda Más Cercana
-            </h2>
-            <p className="text-dark-500">Cada sede cuenta con asesores especializados listos para ayudarte</p>
-          </header>
-
-          <div className="space-y-8">
+          <h2 id="branches-heading" className="sr-only">
+            Sedes de Tonalisimo
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {branches.map((branch, index) => (
-              <article 
-                key={branch.id} 
-                className="grid lg:grid-cols-3 gap-8 bg-white rounded-2xl border border-dark-100 overflow-hidden shadow-sm hover:shadow-lg transition-shadow animate-slide-up"
-                style={{ animationDelay: `${index * 150}ms` }}
+              <article
+                key={branch.id}
+                className={`flex flex-col rounded-2xl border-2 border-dark-900 overflow-hidden shadow-[6px_6px_0_#241815] animate-slide-up ${
+                  branch.featured ? 'bg-white' : 'bg-cream-100'
+                }`}
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                {/* Image/Map Placeholder */}
-                <div className="lg:col-span-1 relative bg-dark-100 min-h-[300px] lg:min-h-auto">
-                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-500/10 to-primary-600/10">
-                    <div className="text-center p-8">
-                      <MapPin className="w-16 h-16 text-primary-500/50 mx-auto mb-4" />
-                      <p className="text-dark-500">Imagen de la sede</p>
-                      <p className="text-dark-400 text-sm mt-1">{branch.name}</p>
-                    </div>
+                <div className="bg-wine-900 text-white px-6 py-5 flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-2xl font-black">{branch.name}</h3>
+                    <p className="text-cream-300 text-sm">{branch.state}</p>
                   </div>
-                  <div className="absolute bottom-4 right-4 flex gap-2">
-                    <a
-                      href={branch.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 bg-white/90 backdrop-blur-sm rounded-xl shadow-lg hover:bg-white transition-colors"
-                      aria-label={`Ver ${branch.name} en Google Maps`}
-                    >
-                      <Navigation className="w-5 h-5 text-primary-600" />
-                    </a>
-                    <a
-                      href={`https://wa.me/${branch.whatsapp}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 bg-green-500 rounded-xl shadow-lg hover:bg-green-600 transition-colors"
-                      aria-label={`Contactar ${branch.name} por WhatsApp`}
-                    >
-                      <MessageCircle className="w-5 h-5 text-white" />
-                    </a>
-                  </div>
+                  <MapPin className="w-8 h-8 text-primary-500" aria-hidden />
                 </div>
 
-                {/* Info */}
-                <div className="lg:col-span-2 p-8 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center">
-                        <MapPin className="w-6 h-6 text-primary-600" />
-                      </div>
-                      <div>
-                        <h3 className="text-2xl font-bold text-dark-900">{branch.name}</h3>
-                        <p className="text-dark-500">{branch.city}, {branch.state}</p>
-                      </div>
-                    </div>
+                <div className="flex-1 p-6">
+                  <p className="text-primary-600 font-bold text-sm uppercase tracking-wide">
+                    {branch.highlight}
+                  </p>
+                  <p className="mt-3 text-dark-800 leading-relaxed">{branch.address}</p>
 
-                    <div className="mb-6 p-4 bg-dark-50 rounded-xl">
-                      <p className="font-medium text-dark-900 mb-2 flex items-center gap-2">
-                        <MapPin className="w-5 h-5 text-dark-400" />
-                        Dirección:
-                      </p>
-                      <p className="text-dark-600">{branch.address}</p>
-                    </div>
-
-                    {/* Hours */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-dark-900 mb-3 flex items-center gap-2">
-                        <Clock className="w-5 h-5 text-primary-500" />
-                        Horario de Atención
-                      </h4>
-                      <div className="space-y-1 text-dark-600">
-                        <p>{branch.hours.weekdays}</p>
-                        {branch.hours.sunday && <p>{branch.hours.sunday}</p>}
-                      </div>
-                    </div>
-
-                    {/* Contact */}
-                    <div className="mb-6 flex flex-wrap gap-4">
-                      <a
-                        href={`tel:${branch.phone.replace(/\s/g, '')}`}
-                        className="flex items-center gap-2 text-dark-600 hover:text-primary-600 transition-colors"
-                      >
-                        <Phone className="w-5 h-5" />
-                        <span>{branch.phone}</span>
-                      </a>
-                      <a
-                        href={`https://wa.me/${branch.whatsapp}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 btn-primary text-sm"
-                      >
-                        <MessageCircle className="w-4 h-4" />
-                        WhatsApp
-                      </a>
-                    </div>
+                  <div className="mt-5 flex items-start gap-2 text-sm text-dark-600 bg-cream-200 border border-dark-200 rounded-xl p-3">
+                    <Clock className="w-4 h-4 text-primary-500 shrink-0 mt-0.5" aria-hidden />
+                    <span>
+                      <strong className="text-dark-900">Horario:</strong> lunes a sábados
+                      8:30 AM – 12:00 PM y 1:00 PM – 5:30 PM
+                    </span>
                   </div>
 
-                  {/* Services & Specialties */}
-                  <div className="pt-6 border-t border-dark-100">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <h4 className="font-semibold text-dark-900 mb-3 flex items-center gap-2">
-                          <CheckCircle className="w-5 h-5 text-green-500" />
-                          Servicios Disponibles
-                        </h4>
-                        <ul className="space-y-2 text-sm text-dark-600">
-                          {branch.services.map((service) => (
-                            <li key={service} className="flex items-center gap-2">
-                              <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-                              {service}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-dark-900 mb-3 flex items-center gap-2">
-                          <Shield className="w-5 h-5 text-primary-500" />
-                          Especialidades
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {branch.specialties.map((spec) => (
-                            <span key={spec} className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm font-medium border border-primary-100">
-                              {spec}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {services.map((service) => (
+                      <li
+                        key={service}
+                        className="text-xs font-medium bg-white border border-dark-200 text-dark-600 px-3 py-1.5 rounded-lg"
+                      >
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="px-6 pb-6">
+                  <a
+                    href={branch.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full flex items-center justify-center gap-2"
+                  >
+                    <Navigation className="w-4 h-4" aria-hidden />
+                    Cómo llegar
+                  </a>
                 </div>
               </article>
             ))}
@@ -287,57 +146,76 @@ export default function SedesPage() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="py-16 bg-dark-50" aria-labelledby="how-it-works-heading">
+      {/* Pagos + horario */}
+      <section className="py-14 md:py-20 bg-white border-t-2 border-dark-900" aria-labelledby="info-heading">
         <div className="container mx-auto px-6">
-          <header className="text-center mb-12">
-            <h2 id="how-it-works-heading" className="text-3xl font-bold text-dark-900 mb-4">
-              ¿Cómo Funciona el Retiro en Tienda?
-            </h2>
-            <p className="text-dark-500">Simple, rápido y sin complicaciones</p>
-          </header>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {[
-              { step: 1, title: 'Arma tu Carrito', desc: 'Navega por nuestra web, elige tus productos y agrégalos al carrito', icon: '🛒' },
-              { step: 2, title: 'Elige tu Sede', desc: 'Selecciona la tienda más conveniente para ti (Maturín, Caracas, Lechería, Valencia, Maracay)', icon: '📍' },
-              { step: 3, title: 'WhatsApp Directo', desc: 'Se abre WhatsApp con tu pedido listo. El asesor te confirma stock y coordina todo', icon: '💬' },
-            ].map((step) => (
-              <div key={step.step} className="text-center p-6 bg-white rounded-2xl border border-dark-100">
-                <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-4 text-3xl">
-                  {step.icon}
-                </div>
-                <div className="text-4xl font-bold text-primary-500 mb-2">{step.step}</div>
-                <h3 className="text-xl font-semibold text-dark-900 mb-2">{step.title}</h3>
-                <p className="text-dark-500">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 bg-primary-500 relative overflow-hidden">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            ¿Listo para Visitarnos?
+          <h2 id="info-heading" className="text-3xl md:text-4xl font-black text-dark-900 mb-8">
+            Información de la tienda
           </h2>
-          <p className="text-primary-100 mb-8 max-w-xl mx-auto">
-            Elige tu sede favorita y habla con un asesor ahora mismo por WhatsApp
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a 
-              href="https://wa.me/584141234567"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-primary-600 hover:bg-primary-50 px-8 py-4 rounded-lg font-semibold text-lg transition-colors"
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl border-2 border-dark-900 bg-cream-100 p-6 shadow-[5px_5px_0_#241815]">
+              <div className="w-12 h-12 rounded-xl bg-wine-900 text-gold-400 flex items-center justify-center mb-4">
+                <Clock className="w-6 h-6" aria-hidden />
+              </div>
+              <h3 className="font-black text-dark-900 text-lg">Atención al cliente</h3>
+              <p className="mt-2 text-dark-600 text-sm leading-relaxed">
+                Lunes a sábados
+                <br />
+                8:30 AM – 12:00 PM
+                <br />
+                1:00 PM – 5:30 PM
+              </p>
+            </div>
+
+            <div className="rounded-2xl border-2 border-dark-900 bg-cream-100 p-6 shadow-[5px_5px_0_#241815]">
+              <div className="w-12 h-12 rounded-xl bg-wine-900 text-gold-400 flex items-center justify-center mb-4">
+                <CreditCard className="w-6 h-6" aria-hidden />
+              </div>
+              <h3 className="font-black text-dark-900 text-lg">Formas de pago</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {payments.map((method) => (
+                  <li
+                    key={method}
+                    className="text-sm bg-white border border-dark-200 text-dark-700 px-3 py-1.5 rounded-lg"
+                  >
+                    {method}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border-2 border-dark-900 bg-wine-900 text-cream-200 p-6 shadow-[5px_5px_0_#ed821e]">
+              <div className="w-12 h-12 rounded-xl bg-primary-500 text-white flex items-center justify-center mb-4">
+                <Instagram className="w-6 h-6" aria-hidden />
+              </div>
+              <h3 className="font-black text-white text-lg">Síguenos</h3>
+              <p className="mt-2 text-cream-300 text-sm leading-relaxed">
+                Publicamos novedades, promociones y lo que llega a cada sede.
+              </p>
+              <a
+                href="https://www.instagram.com/tonalisimo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 bg-gold-400 text-wine-900 font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-primary-500 hover:text-white transition-colors"
+              >
+                @tonalisimo
+                <ArrowRight className="w-4 h-4" aria-hidden />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="text-dark-600 mb-5 max-w-2xl mx-auto">
+              ¿No puedes acercarte? Arma tu pedido en la web y coordina la entrega con el asesor de
+              tu sede por WhatsApp.
+            </p>
+            <Link
+              href="/categorias/"
+              className="inline-flex items-center gap-2 btn-wine"
             >
-              <MessageCircle className="w-6 h-6" />
-              WhatsApp Principal
-            </a>
-            <Link href="/categorias" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
-              Ver Productos
-              <Navigation className="w-5 h-5" />
+              Explorar catálogo
+              <ArrowRight className="w-5 h-5" aria-hidden />
             </Link>
           </div>
         </div>
